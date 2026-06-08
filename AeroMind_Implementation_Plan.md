@@ -992,9 +992,9 @@ Set in repository settings:
 - [x] TASK-505 Extract top features for LLM
 
 ### Phase 6 — Health Scoring
-- [ ] TASK-601 Health score formula
-- [ ] TASK-602 Risk level classification
-- [ ] TASK-603 Fleet summary DataFrame
+- [x] TASK-601 Health score formula
+- [x] TASK-602 Risk level classification
+- [x] TASK-603 Fleet summary DataFrame
 
 ### Phase 7 — LLM Integration
 - [ ] TASK-701 Initialize Groq client
