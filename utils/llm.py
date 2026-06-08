@@ -1,8 +1,18 @@
 from groq import Groq
 import os
+import streamlit as st
 
 def get_groq_client() -> Groq:
-    return Groq(api_key=os.environ.get("GROQ_API_KEY"))
+    api_key = None
+    try:
+        api_key = st.secrets.get("GROQ_API_KEY")
+    except Exception:
+        pass
+    
+    if not api_key:
+        api_key = os.environ.get("GROQ_API_KEY")
+        
+    return Groq(api_key=api_key)
 
 def build_maintenance_prompt(engine_id: int, predicted_rul: float,
                               health_score: float, risk_level: str,

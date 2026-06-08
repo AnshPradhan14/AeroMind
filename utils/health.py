@@ -4,11 +4,11 @@ def compute_health_score(predicted_rul: float, anomaly_count: int,
                           sensor_stability: float,
                           max_rul: int = 125) -> float:
     """
-    - rul_score: 0-70 (proportional to remaining life)
+    - rul_score: 0-80 (proportional to remaining life)
     - stability_score: 0-20 (inverse of sensor variance)
     - anomaly_penalty: 0-10 (deducted per anomaly)
     """
-    rul_score = min(predicted_rul / max_rul, 1.0) * 70
+    rul_score = min(predicted_rul / max_rul, 1.0) * 80
     stability_score = max(0, (1 - sensor_stability)) * 20
     anomaly_penalty = min(anomaly_count * 2, 10)
     score = rul_score + stability_score - anomaly_penalty

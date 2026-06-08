@@ -10,11 +10,11 @@ __pycache__/
 *$py.class
 
 # Models and serialization
-models/*.pkl
-models/*.h5
+# (Removed to allow models to be deployed)
 
-# Local data (excluding processed reference data if any, but raw NASA data should definitely be ignored)
-data/raw/
+# Local data
+data/raw/*
+!data/raw/train_FD001.txt
 data/processed/
 
 # Environment variables
