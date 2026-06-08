@@ -997,11 +997,11 @@ Set in repository settings:
 - [x] TASK-603 Fleet summary DataFrame
 
 ### Phase 7 — LLM Integration
-- [ ] TASK-701 Initialize Groq client
-- [ ] TASK-702 Build structured prompt
-- [ ] TASK-703 Call Groq API (single response)
-- [ ] TASK-704 Streaming response for chat UI
-- [ ] TASK-705 Chat history state management
+- [x] TASK-701 Initialize Groq client
+- [x] TASK-702 Build structured prompt
+- [x] TASK-703 Call Groq API (single response)
+- [x] TASK-704 Streaming response for chat UI
+- [x] TASK-705 Chat history state management
 
 ### Phase 8 — Streamlit App
 - [ ] TASK-801 `app.py` entry point & sidebar
