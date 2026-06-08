@@ -979,10 +979,10 @@ Set in repository settings:
 - [x] TASK-308 Notebook: model training
 
 ### Phase 4 — Anomaly Detection
-- [ ] TASK-401 Z-Score anomaly detection
-- [ ] TASK-402 Isolation Forest anomaly detection
-- [ ] TASK-403 Combine anomaly signals
-- [ ] TASK-404 Per-engine anomaly summary
+- [x] TASK-401 Z-Score anomaly detection
+- [x] TASK-402 Isolation Forest anomaly detection
+- [x] TASK-403 Combine anomaly signals
+- [x] TASK-404 Per-engine anomaly summary
 
 ### Phase 5 — SHAP Explainability
 - [ ] TASK-501 Compute SHAP values
