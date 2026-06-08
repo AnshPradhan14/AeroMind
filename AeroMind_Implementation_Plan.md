@@ -951,13 +951,13 @@ Set in repository settings:
 - [ ] TASK-006 Download NASA C-MAPSS dataset
 
 ### Phase 1 — Data Ingestion
-- [ ] TASK-101 Assign column names to raw data
-- [ ] TASK-102 Compute RUL labels
-- [ ] TASK-103 Clip RUL (piecewise linear)
-- [ ] TASK-104 Drop low-variance sensors
-- [ ] TASK-105 Handle missing values
-- [ ] TASK-106 Build `validate_upload()`
-- [ ] TASK-107 Build data upload UI component
+- [x] TASK-101 Assign column names to raw data
+- [x] TASK-102 Compute RUL labels
+- [x] TASK-103 Clip RUL (piecewise linear)
+- [x] TASK-104 Drop low-variance sensors
+- [x] TASK-105 Handle missing values
+- [x] TASK-106 Build `validate_upload()`
+- [x] TASK-107 Build data upload UI component
 
 ### Phase 2 — Feature Engineering
 - [ ] TASK-201 Rolling window statistics
