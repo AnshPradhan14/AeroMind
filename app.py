@@ -1,15 +1,57 @@
 import streamlit as st
 import pandas as pd
-from utils.preprocessing import load_user_file, validate_upload, load_cmapss
+import os
 
-# TASK-801: app.py entry point & sidebar
+from utils.preprocessing import load_user_file, validate_upload, load_cmapss, run_pipeline, FEATURE_COLS
+from utils.models import load_model
+from utils.prediction import predict_rul
+from utils.anomaly import detect_anomalies_zscore, detect_anomalies_iforest, combine_anomaly_signals, engine_anomaly_summary
+from utils.health import build_fleet_summary
+
 st.set_page_config(
     page_title="AeroMind",
     page_icon="✈️",
     layout="wide"
 )
 
-# Sidebar setup
+# Load global artifacts once
+@st.cache_resource
+def load_global_artifacts():
+    if not os.path.exists('models/xgboost.pkl'):
+        return None, None
+    model = load_model('models/xgboost.pkl')
+    scaler = load_model('models/scaler.pkl')
+    return model, scaler
+
+global_model, global_scaler = load_global_artifacts()
+
+if global_model is not None and 'model' not in st.session_state:
+    st.session_state['model'] = global_model
+    st.session_state['scaler'] = global_scaler
+
+@st.cache_data
+def process_data(raw_df: pd.DataFrame):
+    # Run Preprocessing Pipeline
+    df = run_pipeline(raw_df)
+    
+    # Predict RUL
+    df = predict_rul(df, global_model, global_scaler, FEATURE_COLS)
+    
+    # Anomaly Detection
+    active_sensors = [c for c in df.columns if c.startswith('sensor_') and '_roll' not in c and '_drift' not in c and c != 'sensor_std']
+    df = detect_anomalies_zscore(df, active_sensors)
+    df = detect_anomalies_iforest(df, active_sensors)
+    df = combine_anomaly_signals(df)
+    
+    # Add a dummy sensor_std for health score computation just in case
+    if 'sensor_std' not in df.columns:
+        df['sensor_std'] = df[active_sensors].std(axis=1)
+
+    # Fleet Summary
+    fleet_summary = build_fleet_summary(df)
+    
+    return df, fleet_summary
+
 with st.sidebar:
     st.header("✈️ AeroMind")
     st.write("AI-Powered Aircraft Engine Predictive Maintenance Platform")
@@ -17,43 +59,50 @@ with st.sidebar:
     st.divider()
     
     st.subheader("Data Input")
-    # TASK-107: Build Data Upload UI Component
     uploaded_file = st.file_uploader("Upload custom data (CSV/XLSX)", type=['csv', 'xlsx'])
     
     if uploaded_file is not None:
         try:
-            df = load_user_file(uploaded_file)
-            is_valid, msg = validate_upload(df)
-            if is_valid:
+            raw_df = load_user_file(uploaded_file)
+            is_valid, msg = validate_upload(raw_df)
+            if is_valid and 'model' in st.session_state:
+                df, fleet_summary = process_data(raw_df)
                 st.session_state['df'] = df
-                st.success("File uploaded successfully!")
+                st.session_state['fleet_summary'] = fleet_summary
+                st.success("File processed successfully!")
+            elif 'model' not in st.session_state:
+                st.error("ML Models not found. Train models first.")
             else:
                 st.error(f"Validation failed: {msg}")
         except Exception as e:
             st.error(f"Error loading file: {e}")
     else:
-        # Load NASA default data if no file uploaded
         if 'df' not in st.session_state:
             try:
-                st.session_state['df'] = load_cmapss('data/raw/train_FD001.txt')
-            except FileNotFoundError:
-                st.warning("Default NASA dataset not found. Please upload a file.")
+                raw_df = load_cmapss('data/raw/train_FD001.txt')
+                if 'model' in st.session_state:
+                    df, fleet_summary = process_data(raw_df)
+                    st.session_state['df'] = df
+                    st.session_state['fleet_summary'] = fleet_summary
+            except Exception as e:
+                st.warning(f"Failed to load default data: {e}")
 
     st.divider()
     
-    # Placeholders for future phases (TASK-801)
     st.subheader("Settings")
-    model_selector = st.selectbox("Select Model", ["XGBoost", "LightGBM", "LSTM"], disabled=True)
+    model_selector = st.selectbox("Select Model", ["XGBoost", "LightGBM"], disabled=True)
     
     engine_id_selector = st.selectbox(
-        "Select Engine ID", 
+        "Global Engine Selector", 
         st.session_state['df']['engine_id'].unique() if 'df' in st.session_state else [],
-        disabled='df' not in st.session_state
+        disabled='df' not in st.session_state,
+        key='global_engine_id'
     )
 
-st.title("Welcome to AeroMind Dashboard")
-st.write("The platform is currently setting up Phase 1 features. Data Ingestion is complete.")
+st.title("AeroMind: Predictive Maintenance Platform")
+st.write("Welcome to AeroMind. Data preprocessing, machine learning inferences, and anomaly detection are fully active.")
+st.write("Please navigate using the sidebar to explore engine health, visual analytics, explainability, and the AI Maintenance Advisor.")
 
-if 'df' in st.session_state:
-    st.write("### Current Dataset Preview")
-    st.dataframe(st.session_state['df'].head(10))
+if 'fleet_summary' in st.session_state:
+    st.write("### Quick Fleet Overview")
+    st.dataframe(st.session_state['fleet_summary'].head())

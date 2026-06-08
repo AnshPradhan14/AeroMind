@@ -1004,12 +1004,12 @@ Set in repository settings:
 - [x] TASK-705 Chat history state management
 
 ### Phase 8 — Streamlit App
-- [ ] TASK-801 `app.py` entry point & sidebar
-- [ ] TASK-802 Page 1: Executive Dashboard
-- [ ] TASK-803 Page 2: Engine Explorer
-- [ ] TASK-804 Page 3: Sensor Analytics
-- [ ] TASK-805 Page 4: Explainability Center
-- [ ] TASK-806 Page 5: AI Maintenance Advisor
+- [x] TASK-801 `app.py` entry point & sidebar
+- [x] TASK-802 Page 1: Executive Dashboard
+- [x] TASK-803 Page 2: Engine Explorer
+- [x] TASK-804 Page 3: Sensor Analytics
+- [x] TASK-805 Page 4: Explainability Center
+- [x] TASK-806 Page 5: AI Maintenance Advisor
 
 ### Phase 9 — Testing
 - [ ] TASK-901 Unit tests: preprocessing
