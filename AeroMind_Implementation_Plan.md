@@ -969,14 +969,14 @@ Set in repository settings:
 - [x] TASK-207 Define `FEATURE_COLS` constant
 
 ### Phase 3 — ML Models
-- [ ] TASK-301 Train/test split by engine group
-- [ ] TASK-302 Train XGBoost model
-- [ ] TASK-303 Train LightGBM model
-- [ ] TASK-304 Evaluate models (RMSE, MAE, R²)
-- [ ] TASK-305 Persist models to `models/`
-- [ ] TASK-306 Build `predict_rul()` inference function
+- [x] TASK-301 Train/test split by engine group
+- [x] TASK-302 Train XGBoost model
+- [x] TASK-303 Train LightGBM model
+- [x] TASK-304 Evaluate models (RMSE, MAE, R²)
+- [x] TASK-305 Persist models to `models/`
+- [x] TASK-306 Build `predict_rul()` inference function
 - [ ] TASK-307 (Optional) LSTM model
-- [ ] TASK-308 Notebook: model training
+- [x] TASK-308 Notebook: model training
 
 ### Phase 4 — Anomaly Detection
 - [ ] TASK-401 Z-Score anomaly detection
