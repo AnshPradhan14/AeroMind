@@ -1,4 +1,6 @@
 import pandas as pd
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
 
 COLUMN_NAMES = [
     'engine_id', 'cycle',
@@ -54,3 +56,68 @@ def load_user_file(uploaded_file) -> pd.DataFrame:
         return pd.read_excel(uploaded_file)
     else:
         raise ValueError("Unsupported file type. Use CSV or XLSX.")
+
+WINDOW_SIZE = 10
+
+def add_rolling_features(df: pd.DataFrame, sensors: list[str]) -> pd.DataFrame:
+    for sensor in sensors:
+        df[f'{sensor}_roll_mean'] = (
+            df.groupby('engine_id')[sensor]
+              .transform(lambda x: x.rolling(WINDOW_SIZE, min_periods=1).mean())
+        )
+        df[f'{sensor}_roll_std'] = (
+            df.groupby('engine_id')[sensor]
+              .transform(lambda x: x.rolling(WINDOW_SIZE, min_periods=1).std().fillna(0))
+        )
+    return df
+
+def add_drift_features(df: pd.DataFrame, sensors: list[str]) -> pd.DataFrame:
+    for sensor in sensors:
+        df[f'{sensor}_drift'] = df.groupby('engine_id')[sensor].diff().fillna(0)
+    return df
+
+def add_age_features(df: pd.DataFrame) -> pd.DataFrame:
+    df['engine_age'] = df.groupby('engine_id')['cycle'].transform('max')
+    df['cycle_norm'] = df['cycle'] / df['engine_age']  # Normalized position
+    return df
+
+def encode_op_conditions(df: pd.DataFrame) -> pd.DataFrame:
+    df['op_cluster'] = (
+        df[['op_setting_1', 'op_setting_2', 'op_setting_3']]
+        .apply(lambda r: f"{round(r.iloc[0],0)}_{round(r.iloc[1],0)}_{round(r.iloc[2],0)}", axis=1)
+    )
+    df['op_cluster_code'] = pd.Categorical(df['op_cluster']).codes
+    return df
+
+def scale_features(X_train, X_test):
+    scaler = MinMaxScaler()
+    X_train_sc = scaler.fit_transform(X_train)
+    X_test_sc = scaler.transform(X_test)
+    return X_train_sc, X_test_sc, scaler
+
+def run_pipeline(raw_df: pd.DataFrame) -> pd.DataFrame:
+    df = compute_rul(raw_df)
+    df = clip_rul(df)
+    df = drop_low_variance(df)
+    df = handle_missing(df)
+    active_sensors = [c for c in df.columns if c.startswith('sensor_')]
+    df = add_rolling_features(df, active_sensors)
+    df = add_drift_features(df, active_sensors)
+    df = add_age_features(df)
+    df = encode_op_conditions(df)
+    import os
+    os.makedirs('data/processed', exist_ok=True)
+    df.to_csv('data/processed/train_processed.csv', index=False)
+    return df
+
+active_sensors_list = [f'sensor_{i}' for i in range(1, 22) if f'sensor_{i}' not in LOW_VARIANCE_SENSORS]
+
+FEATURE_COLS = [
+    *active_sensors_list,
+    *[f'{s}_roll_mean' for s in active_sensors_list],
+    *[f'{s}_roll_std' for s in active_sensors_list],
+    *[f'{s}_drift' for s in active_sensors_list],
+    'cycle', 'cycle_norm', 'engine_age', 'op_cluster_code',
+    'op_setting_1', 'op_setting_2', 'op_setting_3'
+]
+TARGET_COL = 'RUL'

@@ -960,13 +960,13 @@ Set in repository settings:
 - [x] TASK-107 Build data upload UI component
 
 ### Phase 2 — Feature Engineering
-- [ ] TASK-201 Rolling window statistics
-- [ ] TASK-202 Sensor drift features
-- [ ] TASK-203 Engine age & cycle count
-- [ ] TASK-204 Operating condition encoding
-- [ ] TASK-205 Min-Max scaling
-- [ ] TASK-206 Build `run_pipeline()`
-- [ ] TASK-207 Define `FEATURE_COLS` constant
+- [x] TASK-201 Rolling window statistics
+- [x] TASK-202 Sensor drift features
+- [x] TASK-203 Engine age & cycle count
+- [x] TASK-204 Operating condition encoding
+- [x] TASK-205 Min-Max scaling
+- [x] TASK-206 Build `run_pipeline()`
+- [x] TASK-207 Define `FEATURE_COLS` constant
 
 ### Phase 3 — ML Models
 - [ ] TASK-301 Train/test split by engine group
