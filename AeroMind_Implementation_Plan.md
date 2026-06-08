@@ -985,11 +985,11 @@ Set in repository settings:
 - [x] TASK-404 Per-engine anomaly summary
 
 ### Phase 5 — SHAP Explainability
-- [ ] TASK-501 Compute SHAP values
-- [ ] TASK-502 SHAP summary plot
-- [ ] TASK-503 SHAP waterfall plot
-- [ ] TASK-504 SHAP force plot (HTML)
-- [ ] TASK-505 Extract top features for LLM
+- [x] TASK-501 Compute SHAP values
+- [x] TASK-502 SHAP summary plot
+- [x] TASK-503 SHAP waterfall plot
+- [x] TASK-504 SHAP force plot (HTML)
+- [x] TASK-505 Extract top features for LLM
 
 ### Phase 6 — Health Scoring
 - [ ] TASK-601 Health score formula
