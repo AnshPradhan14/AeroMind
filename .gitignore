@@ -1,0 +1,29 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Pycache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Models and serialization
+models/*.pkl
+models/*.h5
+
+# Local data (excluding processed reference data if any, but raw NASA data should definitely be ignored)
+data/raw/
+data/processed/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# IDEs
+.vscode/
+.idea/
