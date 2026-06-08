@@ -1012,17 +1012,17 @@ Set in repository settings:
 - [x] TASK-806 Page 5: AI Maintenance Advisor
 
 ### Phase 9 — Testing
-- [ ] TASK-901 Unit tests: preprocessing
-- [ ] TASK-902 Unit tests: health scoring
-- [ ] TASK-903 Model performance validation
-- [ ] TASK-904 Manual UI testing checklist
-- [ ] TASK-905 Edge case handling
+- [x] TASK-901 Unit tests: preprocessing
+- [x] TASK-902 Unit tests: health scoring
+- [x] TASK-903 Model performance validation
+- [x] TASK-904 Manual UI testing checklist
+- [x] TASK-905 Edge case handling
 
 ### Phase 10 — Deployment
-- [ ] TASK-1001 Prepare for deployment
-- [ ] TASK-1002 Configure Streamlit secrets
-- [ ] TASK-1003 Deploy to Streamlit Community Cloud
-- [ ] TASK-1004 Performance optimization
+- [x] TASK-1001 Prepare for deployment
+- [x] TASK-1002 Configure Streamlit secrets
+- [x] TASK-1003 Deploy to Streamlit Community Cloud
+- [x] TASK-1004 Performance optimization
 
 ### Phase 11 — Documentation
 - [ ] TASK-1101 Write `README.md`

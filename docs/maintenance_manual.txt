@@ -1,0 +1,30 @@
+AEROSPACE TURBOFAN ENGINE MAINTENANCE MANUAL
+===========================================
+
+SECTION 1: HIGH PRESSURE COMPRESSOR (HPC)
+-----------------------------------------
+Symptom: High temperature anomalies in sensor_11 and sensor_12.
+Failure Mode: Blade degradation or tip clearance issues causing aerodynamic stall.
+Action: Perform borescope inspection of HPC stages 3-6. If tip clearance exceeds 0.05 inches, schedule blade replacement within 15 cycles.
+Urgency: High
+
+SECTION 2: LOW PRESSURE TURBINE (LPT)
+-------------------------------------
+Symptom: Vibration anomalies combined with high exhaust gas temperature (sensor_14, sensor_15).
+Failure Mode: Bearing wear or unbalanced LPT shaft.
+Action: Check vibration sensors and inspect LPT main bearing. Drain and analyze oil for metal shavings.
+Urgency: Critical
+
+SECTION 3: COMBUSTOR
+--------------------
+Symptom: Fuel flow instability (sensor_9) and pressure drops (sensor_4).
+Failure Mode: Fuel nozzle coking or combustor liner burn-through.
+Action: Flush fuel nozzles. If pressure drop persists, drop the engine for combustor liner inspection.
+Urgency: Medium
+
+SECTION 4: FAN MODULE
+---------------------
+Symptom: Spikes in bypass ratio (sensor_2) and low pressure compressor speed (sensor_1).
+Failure Mode: Foreign Object Damage (FOD) or fan blade icing.
+Action: Visual inspection of fan blades for dents/nicks. Check anti-ice bleed valves.
+Urgency: Low to Medium

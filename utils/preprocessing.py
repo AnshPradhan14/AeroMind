@@ -35,9 +35,10 @@ def drop_low_variance(df: pd.DataFrame) -> pd.DataFrame:
 
 def handle_missing(df: pd.DataFrame) -> pd.DataFrame:
     # Forward-fill within each engine, then backfill
-    df = df.groupby('engine_id').apply(lambda g: g.ffill().bfill(), include_groups=False)
-    df = df.reset_index(drop=True)
-    return df
+    res = df.groupby('engine_id').apply(lambda g: g.ffill().bfill(), include_groups=False)
+    res = res.reset_index(level=0) # Brings engine_id back from MultiIndex
+    res = res.reset_index(drop=True)
+    return res
 
 REQUIRED_COLS_MIN = ['engine_id', 'cycle']
 

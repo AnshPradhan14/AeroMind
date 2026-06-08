@@ -32,12 +32,22 @@ AeroMind is an AI-powered predictive maintenance platform for aircraft engines t
    pip install -r requirements.txt
    ```
 
-4. Configure environment variables by copy-renaming `.env.example` to `.env` and setting your keys:
-   ```bash
-   cp .env.example .env
-   ```
+4. Configure environment variables (like your Groq API key for the AI Advisor):
+   - **Local Development**: Copy `.env.example` to `.env` and add your keys.
+     ```bash
+     cp .env.example .env
+     ```
+   - Alternatively, you can use Streamlit's native secrets management by creating `.streamlit/secrets.toml`.
 
 5. Run the application:
    ```bash
-   streamlit run app.py
+   streamlit run Home.py
    ```
+
+## ☁️ Deployment (Streamlit Cloud)
+AeroMind is fully optimized for **Streamlit Cloud**:
+1. Push this repository to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and create a **New App**.
+3. Select your repository and set the Main file path to `Home.py`.
+4. Under **Advanced Settings**, paste your `GROQ_API_KEY` into the Secrets configuration.
+5. Click **Deploy**.

@@ -2,7 +2,10 @@ import streamlit as st
 import plotly.express as px
 from utils.health import get_risk_color
 
-st.set_page_config(page_title="Engine Explorer", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="Engine Explorer", page_icon="✈️", layout="wide")
+
+from utils.sidebar import render_sidebar
+render_sidebar()
 
 if 'df' not in st.session_state or 'fleet_summary' not in st.session_state:
     st.warning("Please upload data from the sidebar to view the dashboard.")
@@ -11,7 +14,7 @@ if 'df' not in st.session_state or 'fleet_summary' not in st.session_state:
 df = st.session_state['df']
 fleet = st.session_state['fleet_summary']
 
-st.title("🔍 Engine Explorer")
+st.title("Engine Explorer")
 
 # Engine Selection
 try:
@@ -38,7 +41,30 @@ st.divider()
 
 # RUL Line Chart
 st.subheader("Predicted RUL Trajectory")
-fig_rul = px.line(engine_data, x='cycle', y='predicted_rul', title=f"RUL over Time (Engine {engine_id})")
+import plotly.graph_objects as go
+
+fig_rul = go.Figure()
+
+if 'predicted_rul_lower' in engine_data.columns and 'predicted_rul_upper' in engine_data.columns:
+    fig_rul.add_trace(go.Scatter(
+        x=engine_data['cycle'].tolist() + engine_data['cycle'].tolist()[::-1],
+        y=engine_data['predicted_rul_upper'].tolist() + engine_data['predicted_rul_lower'].tolist()[::-1],
+        fill='toself',
+        fillcolor='rgba(0, 210, 255, 0.2)',
+        line=dict(color='rgba(255,255,255,0)'),
+        hoverinfo="skip",
+        name='80% Confidence Interval'
+    ))
+
+fig_rul.add_trace(go.Scatter(
+    x=engine_data['cycle'],
+    y=engine_data['predicted_rul'],
+    mode='lines',
+    line=dict(color='#00d2ff', width=3),
+    name='Predicted RUL'
+))
+
+fig_rul.update_layout(title=f"RUL over Time (Engine {engine_id})", xaxis_title="Cycle", yaxis_title="RUL")
 fig_rul.add_hline(y=0, line_dash="dash", line_color="red")
 st.plotly_chart(fig_rul, use_container_width=True)
 

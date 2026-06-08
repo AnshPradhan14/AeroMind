@@ -23,6 +23,7 @@ data/processed/
 .env.development
 .env.test
 .env.production
+.streamlit/secrets.toml
 
 # IDEs
 .vscode/

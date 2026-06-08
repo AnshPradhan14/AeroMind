@@ -17,13 +17,17 @@ st.set_page_config(
 # Load global artifacts once
 @st.cache_resource
 def load_global_artifacts():
-    if not os.path.exists('models/xgboost.pkl'):
-        return None, None
-    model = load_model('models/xgboost.pkl')
-    scaler = load_model('models/scaler.pkl')
-    return model, scaler
+    try:
+        model = load_model('models/lightgbm.joblib')
+        model_q10 = load_model('models/lgb_q10.joblib')
+        model_q90 = load_model('models/lgb_q90.joblib')
+        scaler = load_model('models/scaler.joblib')
+        return model, model_q10, model_q90, scaler
+    except Exception as e:
+        st.error(f"Error loading models: {e}. Please ensure models are trained.")
+        return None, None, None, None
 
-global_model, global_scaler = load_global_artifacts()
+global_model, global_model_q10, global_model_q90, global_scaler = load_global_artifacts()
 
 if global_model is not None and 'model' not in st.session_state:
     st.session_state['model'] = global_model
@@ -35,7 +39,7 @@ def process_data(raw_df: pd.DataFrame):
     df = run_pipeline(raw_df)
     
     # Predict RUL
-    df = predict_rul(df, global_model, global_scaler, FEATURE_COLS)
+    df = predict_rul(df, global_model, global_scaler, FEATURE_COLS, model_lower=global_model_q10, model_upper=global_model_q90)
     
     # Anomaly Detection
     active_sensors = [c for c in df.columns if c.startswith('sensor_') and '_roll' not in c and '_drift' not in c and c != 'sensor_std']
@@ -47,16 +51,26 @@ def process_data(raw_df: pd.DataFrame):
     if 'sensor_std' not in df.columns:
         df['sensor_std'] = df[active_sensors].std(axis=1)
 
+    from utils.health import compute_health_score, get_risk_level
+    df['health_score'] = df.apply(
+        lambda r: compute_health_score(
+            r.get('predicted_rul', 0), 
+            r.get('anomaly_count', 0),
+            r.get('sensor_std', 0)
+        ),
+        axis=1
+    )
+    df['risk_level'] = df['health_score'].apply(get_risk_level)
+
     # Fleet Summary
     fleet_summary = build_fleet_summary(df)
     
     return df, fleet_summary
 
+from utils.sidebar import render_sidebar
+render_sidebar()
+
 with st.sidebar:
-    st.header("✈️ AeroMind")
-    st.write("AI-Powered Aircraft Engine Predictive Maintenance Platform")
-    
-    st.divider()
     
     st.subheader("Data Input")
     uploaded_file = st.file_uploader("Upload custom data (CSV/XLSX)", type=['csv', 'xlsx'])

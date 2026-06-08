@@ -4,7 +4,10 @@ import pandas as pd
 from utils.shap_utils import compute_shap_values, plot_shap_summary, plot_shap_waterfall, get_shap_force_html, get_top_features
 from utils.preprocessing import FEATURE_COLS
 
-st.set_page_config(page_title="Explainability Center", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="Explainability Center", page_icon="✈️", layout="wide")
+
+from utils.sidebar import render_sidebar
+render_sidebar()
 
 if 'df' not in st.session_state or 'model' not in st.session_state:
     st.warning("Please upload data and ensure the model is loaded.")
@@ -14,7 +17,7 @@ df = st.session_state['df']
 model = st.session_state['model']
 scaler = st.session_state['scaler']
 
-st.title("🧠 Explainability Center")
+st.title("Explainability Center")
 st.write("Understand what drives the ML model's predictions using SHAP (SHapley Additive exPlanations).")
 
 @st.cache_data

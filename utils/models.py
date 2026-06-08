@@ -4,7 +4,7 @@ from sklearn.model_selection import GroupShuffleSplit
 import xgboost as xgb
 import lightgbm as lgb
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
-import pickle
+import joblib
 import os
 
 def train_test_split_by_engine(df: pd.DataFrame):
@@ -39,6 +39,20 @@ def train_lightgbm(X_train, y_train):
     model.fit(X_train, y_train)
     return model
 
+def train_lightgbm_quantile(X_train, y_train, alpha: float):
+    model = lgb.LGBMRegressor(
+        objective='quantile',
+        alpha=alpha,
+        n_estimators=300,
+        learning_rate=0.05,
+        num_leaves=31,
+        random_state=42,
+        n_jobs=-1,
+        verbose=-1
+    )
+    model.fit(X_train, y_train)
+    return model
+
 def evaluate_model(model, X_test, y_test) -> dict:
     y_pred = model.predict(X_test)
     y_pred = np.clip(y_pred, 0, None)  # RUL cannot be negative
@@ -50,9 +64,7 @@ def evaluate_model(model, X_test, y_test) -> dict:
 
 def save_model(model, path: str):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'wb') as f:
-        pickle.dump(model, f)
+    joblib.dump(model, path)
 
 def load_model(path: str):
-    with open(path, 'rb') as f:
-        return pickle.load(f)
+    return joblib.load(path)
